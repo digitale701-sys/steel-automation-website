@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://digitale701-sys.github.io/steel-automation-website/sitemap.xml
