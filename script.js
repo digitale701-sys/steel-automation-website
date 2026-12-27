@@ -85,22 +85,21 @@ if (contactForm) {
 
     try {
       const response = await fetch(
-        'https://formsubmit.co/ajax/digitale701@gmail.com',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            company: company,
-            reply: reply,
-            message: message,
-            _subject: 'VARENDIX website inquiry',
-            _template: 'table'
-          })
-        }
-      );
+  'https://formsubmit.co/ajax/digitale701@gmail.com',
+  {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/json'
+    },
+    body: new URLSearchParams({
+      company: company,
+      Contact: reply,
+      message: message,
+      _subject: 'VARENDIX website inquiry',
+      _template: 'table'
+    })
+  }
+);
 
       const responseTime =
         (performance.now() - startedAt) / 1000;
