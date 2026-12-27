@@ -12,6 +12,14 @@ function setLanguage() {
 }
 toggle.addEventListener('click', () => { english = !english; setLanguage(); });
 document.getElementById('year').textContent = new Date().getFullYear();
+const formStatus = document.getElementById('formStatus');
+function showStatus(kind, fa, en) {
+  if (!formStatus) return;
+  const colors = { sending: '#0b1c2d', success: '#15803d', error: '#b91c1c' };
+  formStatus.style.color = colors[kind] || '';
+  formStatus.hidden = false;
+  formStatus.textContent = fa + ' / ' + en;
+}
 document.getElementById('contactForm').addEventListener('submit', async event => {
   event.preventDefault();
   const form = event.currentTarget;
@@ -19,43 +27,33 @@ document.getElementById('contactForm').addEventListener('submit', async event =>
   const company = form.company.value.trim();
   const reply = form.reply.value.trim();
   const message = form.message.value.trim();
-  if (!company || !reply || !message) {
-    alert(english ? 'Please fill in all required fields.' : 'لطفاً تمام فیلدهای الزامی را پر کنید.');
+  if (!reply || !message) {
+    showStatus('error', 'لطفاً فیلدهای الزامی را پر کنید.', 'Please fill in the required fields.');
     return;
   }
-  if (submitBtn) {
-    submitBtn.disabled = true;
-    submitBtn.dataset.originalText = submitBtn.textContent;
-    submitBtn.textContent = english ? 'Sending…' : 'در حال ارسال…';
-  }
+  if (submitBtn) submitBtn.disabled = true;
+  showStatus('sending', 'در حال ارسال…', 'Sending…');
   try {
     const response = await fetch('https://formsubmit.co/ajax/digitale701@gmail.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         company: company,
-        email: reply,
+        Contact: reply,
         message: message,
         _subject: 'VARENDIX website inquiry',
-        _template: 'table',
-        _captcha: 'true',
-        _replyto: reply
+        _template: 'table'
       })
     });
-    if (response.ok) {
-      alert(english ? 'Your message has been sent successfully!' : 'پیام شما با موفقیت ارسال شد!');
-      form.reset();
-    } else {
-      throw new Error('Server responded with error');
-    }
+    if (!response.ok) throw new Error('Server responded with error');
+    showStatus('success', 'پیام شما با موفقیت ارسال شد.', 'Your message has been sent successfully.');
+    form.reset();
   } catch (error) {
-    alert(english ? 'Failed to send your message. Please try again.' : 'ارسال پیام ناموفق بود. لطفاً دوباره تلاش کنید.');
+    showStatus('error', 'ارسال پیام ناموفق بود. لطفاً دوباره تلاش کنید.', 'Failed to send your message. Please try again.');
   } finally {
     if (submitBtn) {
       submitBtn.disabled = false;
-      if (submitBtn.dataset.originalText) {
-        submitBtn.textContent = submitBtn.dataset.originalText;
-      }
+      submitBtn.textContent = english ? submitBtn.dataset.en : submitBtn.dataset.fa;
     }
   }
 });
