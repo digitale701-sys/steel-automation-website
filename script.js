@@ -1,8 +1,14 @@
 ```javascript
+'use strict';
+
 const toggle = document.getElementById('langToggle');
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+
 let english = false;
 let sending = false;
 
+// Language
 function setLanguage() {
   document.querySelectorAll('[data-fa]').forEach(el => {
     el.textContent = english ? el.dataset.en : el.dataset.fa;
@@ -17,8 +23,8 @@ function setLanguage() {
   }
 
   document.title = english
-    ? 'Industrial Automation & Steel Services'
-    : 'خدمات اتوماسیون صنعتی و فولاد';
+    ? 'VARENDIX | Industrial Automation'
+    : 'VARENDIX | اتوماسیون صنعتی و فولاد';
 }
 
 if (toggle) {
@@ -28,14 +34,14 @@ if (toggle) {
   });
 }
 
+// Current year
 const yearElement = document.getElementById('year');
+
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
 
-const formStatus = document.getElementById('formStatus');
-const contactForm = document.getElementById('contactForm');
-
+// Form status
 function showStatus(kind, fa, en) {
   if (!formStatus) return;
 
@@ -45,11 +51,12 @@ function showStatus(kind, fa, en) {
     error: '#b91c1c'
   };
 
-  formStatus.style.color = colors[kind] || '';
   formStatus.hidden = false;
+  formStatus.style.color = colors[kind] || '';
   formStatus.textContent = english ? en : fa;
 }
 
+// Contact form
 if (contactForm) {
   contactForm.addEventListener('submit', async event => {
     event.preventDefault();
@@ -87,5 +94,103 @@ if (contactForm) {
 
     showStatus(
       'sending',
-      'درخواست شما در حال ارسال است. لطفاً تا دریافت پاسخ صبر کنید...',
-      'Sending your
+      'درخواست شما در حال ارسال است. لطفاً صبر کنید...',
+      'Sending your request. Please wait...'
+    );
+
+    try {
+      const response = await fetch(
+        'https://formsubmit.co/ajax/digitale701@gmail.com',
+        {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json'
+          },
+          body: new URLSearchParams({
+            company: company,
+            Contact: reply,
+            message: message,
+            _subject: 'VARENDIX website inquiry',
+            _template: 'table'
+          }),
+          signal: controller.signal
+        }
+      );
+
+      const responseText = await response.text();
+
+      console.log('HTTP status:', response.status);
+      console.log('FormSubmit response:', responseText);
+
+      let result;
+
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        throw new Error('پاسخ سرور قابل شناسایی نیست.');
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || 'HTTP ' + response.status
+        );
+      }
+
+      if (
+        result.success !== true &&
+        result.success !== 'true'
+      ) {
+        throw new Error(
+          result.message || 'ارسال توسط سرور تأیید نشد.'
+        );
+      }
+
+      const elapsed =
+        ((performance.now() - startedAt) / 1000).toFixed(2);
+
+      showStatus(
+        'success',
+        'درخواست با موفقیت ارسال شد. زمان پاسخ: ' +
+          elapsed + ' ثانیه.',
+        'Request successfully sent. Response time: ' +
+          elapsed + ' seconds.'
+      );
+
+      form.reset();
+
+    } catch (error) {
+      const elapsed =
+        ((performance.now() - startedAt) / 1000).toFixed(2);
+
+      console.error('VARENDIX form error:', error);
+
+      if (error.name === 'AbortError') {
+        showStatus(
+          'error',
+          'پس از ۱۵۰ ثانیه پاسخی از سرور دریافت نشد. لطفاً ایمیل خود را بررسی کنید.',
+          'No server response after 150 seconds. Please check your email.'
+        );
+      } else {
+        showStatus(
+          'error',
+          'ارسال انجام نشد. زمان انتظار: ' +
+            elapsed + ' ثانیه. اطلاعات فرم حفظ شده است.',
+          'Submission failed. Elapsed time: ' +
+            elapsed + ' seconds. Your form data has been preserved.'
+        );
+      }
+
+    } finally {
+      clearTimeout(timeoutId);
+      sending = false;
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = english
+          ? submitBtn.dataset.en
+          : submitBtn.dataset.fa;
+      }
+    }
+  });
+}
+```
