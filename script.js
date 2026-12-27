@@ -1,4 +1,3 @@
-```javascript
 const toggle = document.getElementById('langToggle');
 let english = false;
 let sending = false;
@@ -95,7 +94,7 @@ if (contactForm) {
           },
           body: JSON.stringify({
             company: company,
-            Contact: reply,
+            reply: reply,
             message: message,
             _subject: 'VARENDIX website inquiry',
             _template: 'table'
@@ -194,4 +193,3 @@ if (contactForm) {
     }
   });
 }
-```
