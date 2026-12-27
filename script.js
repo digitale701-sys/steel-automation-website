@@ -12,12 +12,50 @@ function setLanguage() {
 }
 toggle.addEventListener('click', () => { english = !english; setLanguage(); });
 document.getElementById('year').textContent = new Date().getFullYear();
-document.getElementById('contactForm').addEventListener('submit', event => {
+document.getElementById('contactForm').addEventListener('submit', async event => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const subject = encodeURIComponent('Industrial automation service inquiry');
-  const body = encodeURIComponent(
-    `Company: ${data.get('company') || '-'}\nContact: ${data.get('reply')}\n\nRequest:\n${data.get('message')}`
-  );
-  window.location.href = `mailto:digitale701@gmail.com?subject=${subject}&body=${body}`;
+  const form = event.currentTarget;
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const company = form.company.value.trim();
+  const reply = form.reply.value.trim();
+  const message = form.message.value.trim();
+  if (!company || !reply || !message) {
+    alert(english ? 'Please fill in all required fields.' : 'لطفاً تمام فیلدهای الزامی را پر کنید.');
+    return;
+  }
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.dataset.originalText = submitBtn.textContent;
+    submitBtn.textContent = english ? 'Sending…' : 'در حال ارسال…';
+  }
+  try {
+    const response = await fetch('https://formsubmit.co/ajax/digitale701@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        company: company,
+        email: reply,
+        message: message,
+        _subject: 'VARENDIX website inquiry',
+        _template: 'table',
+        _captcha: 'true',
+        _replyto: reply
+      })
+    });
+    if (response.ok) {
+      alert(english ? 'Your message has been sent successfully!' : 'پیام شما با موفقیت ارسال شد!');
+      form.reset();
+    } else {
+      throw new Error('Server responded with error');
+    }
+  } catch (error) {
+    alert(english ? 'Failed to send your message. Please try again.' : 'ارسال پیام ناموفق بود. لطفاً دوباره تلاش کنید.');
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      if (submitBtn.dataset.originalText) {
+        submitBtn.textContent = submitBtn.dataset.originalText;
+      }
+    }
+  }
 });
