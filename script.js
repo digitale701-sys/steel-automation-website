@@ -1,3 +1,4 @@
+```javascript
 const toggle = document.getElementById('langToggle');
 let english = false;
 let sending = false;
@@ -73,122 +74,18 @@ if (contactForm) {
 
     sending = true;
 
-    if (submitBtn) submitBtn.disabled = true;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+    }
 
     const startedAt = performance.now();
+    const controller = new AbortController();
+
+    const timeoutId = setTimeout(() => {
+      controller.abort();
+    }, 150000);
 
     showStatus(
       'sending',
-      'در حال ارسال درخواست به سرور...',
-      'Sending your request to the server...'
-    );
-
-    try {
-      const response = await fetch(
-  'https://formsubmit.co/ajax/digitale701@gmail.com',
-  {
-    method: 'POST',
-    headers: {
-      'Accept': 'application/json'
-    },
-    body: new URLSearchParams({
-      company: company,
-      Contact: reply,
-      message: message,
-      _subject: 'VARENDIX website inquiry',
-      _template: 'table'
-    })
-  }
-);
-
-      const responseTime =
-        (performance.now() - startedAt) / 1000;
-
-      console.log('HTTP status:', response.status);
-      console.log('Response time:', responseTime, 'seconds');
-
-      const responseText = await response.text();
-
-      console.log('Raw server response:', responseText);
-
-      let result;
-
-      try {
-        result = JSON.parse(responseText);
-      } catch {
-        throw new Error(
-          'پاسخ سرور قابل شناسایی نیست. HTTP ' + response.status
-        );
-      }
-
-      if (!response.ok) {
-        throw new Error(
-          'HTTP ' + response.status + ': ' +
-          (result.message || responseText)
-        );
-      }
-
-      if (
-        result.success !== true &&
-        result.success !== 'true'
-      ) {
-        throw new Error(
-          result.message || 'ارسال توسط سرویس تأیید نشد.'
-        );
-      }
-
-      const totalTime =
-        (performance.now() - startedAt) / 1000;
-
-      console.log('Total submission time:', totalTime, 'seconds');
-
-      showStatus(
-        'success',
-        'درخواست شما با موفقیت ارسال شد. زمان پاسخ: ' +
-          totalTime.toFixed(2) + ' ثانیه.',
-        'Your request was sent successfully. Response time: ' +
-          totalTime.toFixed(2) + ' seconds.'
-      );
-
-      form.reset();
-
-    } catch (error) {
-      const totalTime =
-        (performance.now() - startedAt) / 1000;
-
-      console.error('VARENDIX form error:', error);
-      console.error('Elapsed time:', totalTime, 'seconds');
-
-      let faMessage;
-      let enMessage;
-
-      if (error instanceof TypeError) {
-        faMessage =
-          'خطای ارتباط شبکه. زمان انتظار: ' +
-          totalTime.toFixed(2) + ' ثانیه.';
-
-        enMessage =
-          'Network connection error. Elapsed time: ' +
-          totalTime.toFixed(2) + ' seconds.';
-      } else {
-        faMessage =
-          'خطای ارسال: ' + error.message;
-
-        enMessage =
-          'Submission error: ' + error.message;
-      }
-
-      showStatus('error', faMessage, enMessage);
-
-    } finally {
-      sending = false;
-
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = english
-          ? submitBtn.dataset.en
-          : submitBtn.dataset.fa;
-      }
-    }
-  });
-}
+      'درخواست شما در حال ارسال است. لطفاً تا دریافت پاسخ صبر کنید...',
+      'Sending your
