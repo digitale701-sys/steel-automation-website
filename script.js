@@ -1,26 +1,51 @@
+'use strict';
+
+// ------------------------------
+// Language
+// ------------------------------
 const toggle = document.getElementById('langToggle');
 let english = false;
 
 function setLanguage() {
-  document.querySelectorAll('[data-fa]').forEach(el => {
-    el.textContent = english ? el.dataset.en : el.dataset.fa;
+  document.querySelectorAll('[data-fa]').forEach(element => {
+    element.textContent = english
+      ? (element.dataset.en || element.dataset.fa)
+      : element.dataset.fa;
   });
+
   document.documentElement.lang = english ? 'en' : 'fa';
   document.documentElement.dir = english ? 'ltr' : 'rtl';
   document.body.classList.toggle('en', english);
-  toggle.textContent = english ? 'FA' : 'EN';
+
+  if (toggle) {
+    toggle.textContent = english ? 'FA' : 'EN';
+  }
+
   document.title = english
     ? 'Industrial Automation & Steel Services'
     : 'خدمات اتوماسیون صنعتی و فولاد';
 }
 
-toggle.addEventListener('click', () => {
-  english = !english;
-  setLanguage();
-});
+if (toggle) {
+  toggle.addEventListener('click', () => {
+    english = !english;
+    setLanguage();
+  });
+}
 
-document.getElementById('year').textContent = new Date().getFullYear();
+// ------------------------------
+// Footer year
+// ------------------------------
+const yearElement = document.getElementById('year');
 
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+// ------------------------------
+// Contact form
+// ------------------------------
+const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 
 function showStatus(kind, fa, en) {
@@ -32,95 +57,155 @@ function showStatus(kind, fa, en) {
     error: '#b91c1c'
   };
 
-  formStatus.style.color = colors[kind] || '';
+  formStatus.style.color = colors[kind] || '#0b1c2d';
   formStatus.hidden = false;
-  formStatus.textContent = fa + ' / ' + en;
+  formStatus.textContent = english ? en : fa;
 }
 
-document.getElementById('contactForm').addEventListener('submit', async event => {
-  event.preventDefault();
+if (contactForm) {
+  contactForm.addEventListener('submit', async event => {
+    event.preventDefault();
 
-  const form = event.currentTarget;
-  const submitBtn = form.querySelector('button[type="submit"]');
+    const form = event.currentTarget;
+    const submitBtn = form.querySelector('button[type="submit"]');
 
-  const company = form.company.value.trim();
-  const reply = form.reply.value.trim();
-  const message = form.message.value.trim();
+    const companyField = form.elements.namedItem('company');
+    const replyField = form.elements.namedItem('reply');
+    const messageField = form.elements.namedItem('message');
 
-  if (!reply || !message) {
+    const company = companyField ? companyField.value.trim() : '';
+    const reply = replyField ? replyField.value.trim() : '';
+    const message = messageField ? messageField.value.trim() : '';
+
+    // Required fields
+    if (!reply || !message) {
+      showStatus(
+        'error',
+        'لطفاً فیلدهای الزامی را پر کنید.',
+        'Please fill in the required fields.'
+      );
+      return;
+    }
+
+    // Basic length checks
+    if (reply.length > 200 || message.length > 10000) {
+      showStatus(
+        'error',
+        'طول اطلاعات واردشده بیش از حد مجاز است.',
+        'The submitted information is too long.'
+      );
+      return;
+    }
+
+    const originalButtonText = submitBtn
+      ? submitBtn.textContent
+      : '';
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = english ? 'Sending...' : 'در حال ارسال...';
+    }
+
     showStatus(
-      'error',
-      'لطفاً فیلدهای الزامی را پر کنید.',
-      'Please fill in the required fields.'
-    );
-    return;
-  }
-
-  if (submitBtn) submitBtn.disabled = true;
-
-  showStatus('sending', 'در حال ارسال…', 'Sending…');
-
-  try {
-    const response = await fetch(
-      'https://formsubmit.co/ajax/digitale701@gmail.com',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          company: company,
-          Contact: reply,
-          message: message,
-          _subject: 'VARENDIX website inquiry',
-          _template: 'table'
-        })
-      }
+      'sending',
+      'در حال ارسال پیام، لطفاً صبر کنید...',
+      'Sending your message, please wait...'
     );
 
-    const responseText = await response.text();
+    // A simple URL-encoded request instead of JSON.
+    // This avoids the JSON Content-Type preflight in normal cases.
+    const requestData = new URLSearchParams();
 
-    let result = null;
+    requestData.append('company', company);
+    requestData.append('Contact', reply);
+    requestData.append('message', message);
+    requestData.append('_subject', 'VARENDIX website inquiry');
+    requestData.append('_template', 'table');
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 30000);
 
     try {
-      result = responseText ? JSON.parse(responseText) : null;
-    } catch (_) {}
+      const response = await fetch(
+        'https://formsubmit.co/ajax/digitale701@gmail.com',
+        {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json'
+          },
+          body: requestData,
+          signal: controller.signal
+        }
+      );
 
-    if (!response.ok || (result && result.success === false)) {
-      const detail =
-        (result && (result.message || result.error)) ||
-        responseText ||
-        ('HTTP ' + response.status);
+      const responseText = await response.text();
 
-      throw new Error(String(detail).slice(0, 300));
+      let result;
+
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        throw new Error(
+          'پاسخ معتبر از سرویس ارسال دریافت نشد.'
+        );
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || result.error || `HTTP ${response.status}`
+        );
+      }
+
+      // Only show success when the service explicitly confirms it.
+      const confirmed =
+        result.success === true ||
+        result.success === 'true';
+
+      if (!confirmed) {
+        throw new Error(
+          result.message || result.error || 'ارسال توسط سرویس تأیید نشد.'
+        );
+      }
+
+      showStatus(
+        'success',
+        'پیام شما با موفقیت ارسال شد.',
+        'Your message has been sent successfully.'
+      );
+
+      form.reset();
+
+    } catch (error) {
+      let errorMessage;
+
+      if (error.name === 'AbortError') {
+        errorMessage = english
+          ? 'Connection timed out. Please try again.'
+          : 'زمان ارتباط به پایان رسید. لطفاً دوباره تلاش کنید.';
+      } else {
+        errorMessage = error.message || String(error);
+      }
+
+      showStatus(
+        'error',
+        'ارسال انجام نشد: ' + errorMessage,
+        'Message was not sent: ' + errorMessage
+      );
+
+    } finally {
+      clearTimeout(timeoutId);
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+
+        if (submitBtn.dataset.fa || submitBtn.dataset.en) {
+          submitBtn.textContent = english
+            ? (submitBtn.dataset.en || submitBtn.dataset.fa)
+            : submitBtn.dataset.fa;
+        } else {
+          submitBtn.textContent = originalButtonText;
+        }
+      }
     }
-
-    showStatus(
-      'success',
-      'پیام شما با موفقیت ارسال شد.',
-      'Your message has been sent successfully.'
-    );
-
-    form.reset();
-
-  } catch (error) {
-    const detail = error && error.message
-      ? error.message
-      : String(error);
-
-    showStatus(
-      'error',
-      'خطای ارسال: ' + detail,
-      'Send error: ' + detail
-    );
-
-  } finally {
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = english
-        ? submitBtn.dataset.en
-        : submitBtn.dataset.fa;
-    }
-  }
-});
+  });
+}
