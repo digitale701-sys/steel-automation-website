@@ -1,6 +1,6 @@
-
 <!doctype html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
   <title>عیب‌یابی PLC زیمنس S5 و S7 | VARENDIX</title>
 
   <meta name="description"
-    content="خدمات عیب‌یابی، بررسی و پشتیبانی PLC زیمنس S5، S7-300 و S7-400 در کارخانه‌های فولاد؛ بررسی برنامه، ورودی و خروجی، PROFIBUS و سیستم‌های WinCC توسط VARENDIX.">
+    content="خدمات عیب‌یابی و پشتیبانی PLC زیمنس S5، S7-300 و S7-400، بررسی برنامه، ورودی و خروجی، PROFIBUS و WinCC برای کارخانه‌های فولاد توسط VARENDIX.">
 
   <meta name="author" content="VARENDIX">
   <meta name="robots" content="index, follow">
@@ -59,8 +59,7 @@
 
   <style>
     .detail-hero {
-      background:
-        linear-gradient(120deg, #071522, #0b3150 75%, #145b7d);
+      background: linear-gradient(120deg, #071522, #0b3150 75%, #145b7d);
       color: #fff;
       padding: 85px 0;
     }
@@ -246,22 +245,103 @@
       font-size: 14px;
     }
 
+    /* Contact form */
+
     .detail-contact {
       background: #0b1c2d;
       color: #fff;
-      text-align: center;
-      padding: 65px 20px;
+      padding: 65px 0;
     }
 
-    .detail-contact p {
+    .detail-contact > .container > h2,
+    .detail-contact > .container > .eyebrow,
+    .detail-contact > .container > p {
+      text-align: center;
+    }
+
+    .detail-contact > .container > p {
       color: #c1ceda;
       max-width: 650px;
-      margin: 10px auto 23px;
+      margin: 12px auto 25px;
+    }
+
+    #contactForm {
+      box-sizing: border-box;
+      max-width: 620px;
+      margin: 30px auto 0;
+      padding: 28px;
+      background: #fff;
+      color: #172333;
+      border-radius: 16px;
+      text-align: right;
+      box-shadow: 0 12px 35px rgba(0,0,0,.15);
+    }
+
+    #contactForm * {
+      box-sizing: border-box;
+    }
+
+    #contactForm label {
+      display: block;
+      color: #26394d;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    #contactForm input,
+    #contactForm textarea {
+      width: 100%;
+      padding: 13px 14px;
+      margin: 0 0 19px;
+      border: 1px solid #dce3eb;
+      border-radius: 9px;
+      background: #fff;
+      color: #172333;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    #contactForm input:focus,
+    #contactForm textarea:focus {
+      outline: none;
+      border-color: #1677b8;
+      box-shadow: 0 0 0 3px rgba(22,119,184,.12);
+    }
+
+    #contactForm textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    #contactForm button {
+      width: 100%;
+      border: 0;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #formStatus {
+      display: block;
+      margin-top: 14px;
+    }
+
+    .form-note {
+      display: block;
+      margin-top: 16px;
+      color: #667587;
+      font-size: 12px;
+      line-height: 1.9;
     }
 
     body.en .detail-callout {
       border-right: 0;
       border-left: 4px solid #1677b8;
+    }
+
+    body.en #contactForm {
+      direction: ltr;
+      text-align: left;
     }
 
     @media(max-width:700px) {
@@ -276,6 +356,10 @@
 
       .detail-section {
         padding: 48px 0;
+      }
+
+      #contactForm {
+        padding: 20px;
       }
     }
   </style>
@@ -301,8 +385,8 @@
       <a href="index.html#experience"
          data-fa="توانمندی‌ها" data-en="Capabilities">توانمندی‌ها</a>
 
-      <a href="index.html#contact"
-         data-fa="تماس" data-en="Contact">تماس</a>
+      <a href="#contact"
+         data-fa="درخواست فنی" data-en="Technical Inquiry">درخواست فنی</a>
     </nav>
 
     <button class="lang" id="langToggle" type="button">EN</button>
@@ -311,6 +395,8 @@
 </header>
 
 <main>
+
+  <!-- Breadcrumbs -->
 
   <div class="container breadcrumbs">
     <a href="index.html"
@@ -350,17 +436,19 @@
       </p>
 
       <div class="detail-actions">
-        <a class="detail-btn primary" href="index.html#contact"
+
+        <a class="detail-btn primary" href="#contact"
            data-fa="درخواست بررسی فنی"
            data-en="Request Technical Support">
           درخواست بررسی فنی
         </a>
 
-        <a class="detail-btn secondary" href="index.html#services"
-           data-fa="مشاهده سایر خدمات"
-           data-en="Explore Other Services">
-          مشاهده سایر خدمات
+        <a class="detail-btn secondary" href="#services"
+           data-fa="مشاهده خدمات"
+           data-en="Explore Services">
+          مشاهده خدمات
         </a>
+
       </div>
 
     </div>
@@ -368,10 +456,11 @@
 
   <!-- INTRODUCTION -->
 
-  <section class="detail-section">
+  <section class="detail-section" id="services">
     <div class="container">
 
       <div class="detail-heading">
+
         <p class="eyebrow"
            data-fa="خدمات تخصصی PLC"
            data-en="PLC Technical Services">
@@ -392,20 +481,20 @@
           ناشی شود. بررسی دقیق نیازمند شناخت هم‌زمان سیستم کنترل و عملکرد
           تجهیزات است.
         </p>
+
       </div>
 
       <div class="detail-grid">
 
         <article class="detail-card">
           <h3 data-fa="PLC زیمنس S5"
-              data-en="Siemens S5 PLC">
-            PLC زیمنس S5
-          </h3>
+              data-en="Siemens S5 PLC">PLC زیمنس S5</h3>
+
           <p
             data-fa="بررسی برنامه‌های قدیمی Siemens S5، منطق کنترلی، توالی عملکرد تجهیزات، سیگنال‌ها و ارتباط بخش‌های مختلف سیستم."
             data-en="Review of existing Siemens S5 programs, control logic, equipment sequences, signals and system interfaces.">
-            بررسی برنامه‌های قدیمی Siemens S5، منطق کنترلی، توالی عملکرد
-            تجهیزات، سیگنال‌ها و ارتباط بخش‌های مختلف سیستم.
+            بررسی برنامه‌های قدیمی Siemens S5، منطق کنترلی،
+            توالی عملکرد تجهیزات، سیگنال‌ها و ارتباط بخش‌های مختلف سیستم.
           </p>
         </article>
 
@@ -414,6 +503,7 @@
               data-en="Siemens S7-300 and S7-400 PLC">
             PLC زیمنس S7-300 و S7-400
           </h3>
+
           <p
             data-fa="بررسی ساختار برنامه، بلوک‌ها، دیتابلاک‌ها، ورودی و خروجی‌ها و منطق کنترلی سیستم‌های مبتنی بر SIMATIC S7."
             data-en="Analysis of program structure, blocks, data blocks, I/O signals and control logic in SIMATIC S7 systems.">
@@ -427,6 +517,7 @@
               data-en="PLC Programming and Control Logic">
             برنامه‌نویسی و منطق کنترلی
           </h3>
+
           <p
             data-fa="بررسی منطق LAD و STL، توالی‌های عملیاتی، اینترلاک‌ها، شرایط مجاز حرکت تجهیزات و منطق توقف و راه‌اندازی."
             data-en="Review of LAD and STL logic, operating sequences, interlocks, equipment movement conditions, startup and shutdown logic.">
@@ -440,6 +531,7 @@
               data-en="Input and Output Systems">
             سیستم‌های ورودی و خروجی
           </h3>
+
           <p
             data-fa="بررسی وضعیت ماژول‌های دیجیتال و آنالوگ، آدرس‌دهی، وضعیت سیگنال‌ها، مقادیر اندازه‌گیری و تطابق نقشه کانال‌ها با برنامه."
             data-en="Diagnostics of digital and analog modules, addressing, signal states, measured values and consistency between channel mapping and PLC logic.">
@@ -453,6 +545,7 @@
               data-en="Industrial Networks and PROFIBUS">
             شبکه‌های صنعتی و PROFIBUS
           </h3>
+
           <p
             data-fa="بررسی ارتباط تجهیزات، آدرس‌ها، وضعیت شبکه و تبادل اطلاعات میان PLC، ایستگاه‌های ورودی و خروجی و سایر تجهیزات مرتبط."
             data-en="Review of device communication, addresses, network status and data exchange between PLCs, remote I/O stations and connected equipment.">
@@ -466,6 +559,7 @@
               data-en="PLC and WinCC Integration">
             ارتباط PLC و WinCC
           </h3>
+
           <p
             data-fa="بررسی ارتباط تگ‌ها، آلارم‌ها، وضعیت تجهیزات، مقادیر فرآیندی و هماهنگی داده‌های سیستم مانیتورینگ با PLC."
             data-en="Review of tag communication, alarms, equipment states, process values and consistency between the monitoring system and PLC.">
@@ -480,10 +574,11 @@
 
   <!-- STEEL INDUSTRY -->
 
-  <section class="detail-section soft">
+  <section class="detail-section soft" id="industries">
     <div class="container">
 
       <div class="detail-heading">
+
         <p class="eyebrow"
            data-fa="کاربرد در صنعت فولاد"
            data-en="Steel Industry Applications">
@@ -502,6 +597,7 @@
           سیستم کنترل باید در کنار عملکرد مکانیکی و الکتریکی تجهیزات
           و توالی واقعی تولید بررسی شود.
         </p>
+
       </div>
 
       <div class="detail-grid">
@@ -509,6 +605,7 @@
         <article class="detail-card">
           <h3 data-fa="کوره‌های پیش‌گرم"
               data-en="Reheating Furnaces">کوره‌های پیش‌گرم</h3>
+
           <p
             data-fa="بررسی سیگنال‌های زون‌های حرارتی، وضعیت تجهیزات، توالی عملکرد و ارتباط سیستم کنترل با تجهیزات کوره."
             data-en="Review of heating zone signals, equipment status, operating sequences and control interfaces.">
@@ -522,6 +619,7 @@
               data-en="Rolling Mills and Stands">
             خطوط و استندهای نورد
           </h3>
+
           <p
             data-fa="بررسی توالی عبور محصول، هماهنگی فرمان‌ها، وضعیت استندها، سیگنال‌های سرعت و ارتباط بخش‌های مختلف خط."
             data-en="Review of product sequences, control commands, stand status, speed signals and mill section interfaces.">
@@ -535,6 +633,7 @@
               data-en="Shears and Cutting Systems">
             قیچی‌ها و سیستم برش
           </h3>
+
           <p
             data-fa="بررسی شرایط مجاز برش، سیگنال‌های موقعیت، زمان‌بندی و توالی کنترلی تجهیزات برش."
             data-en="Review of cutting permissives, position signals, timing and cutting equipment control sequences.">
@@ -548,6 +647,7 @@
               data-en="Cooling Beds and Transfer Equipment">
             میز خنک‌کن و تجهیزات انتقال
           </h3>
+
           <p
             data-fa="بررسی وضعیت سنسورها، موقعیت محصول، توالی حرکت و فرمان‌های کنترلی تجهیزات انتقال."
             data-en="Review of sensor status, product position, movement sequences and transfer equipment commands.">
@@ -581,6 +681,7 @@
       </div>
 
       <ul class="detail-list">
+
         <li data-fa="توقف ناخواسته PLC یا تجهیزات و بررسی علت توقف."
             data-en="Unexpected PLC or equipment stops and investigation of their causes.">
           توقف ناخواسته PLC یا تجهیزات و بررسی علت توقف.
@@ -615,6 +716,7 @@
             data-en="Inconsistencies between PLC data, HMI screens and WinCC alarms.">
           عدم تطابق اطلاعات PLC با صفحات و آلارم‌های WinCC.
         </li>
+
       </ul>
 
     </div>
@@ -626,6 +728,7 @@
     <div class="container">
 
       <div class="detail-heading">
+
         <p class="eyebrow"
            data-fa="روش انجام کار"
            data-en="Work Process">
@@ -637,6 +740,7 @@
           data-en="From Initial Problem Description to Technical Assessment">
           از دریافت شرح مشکل تا بررسی و پیشنهاد اقدام فنی
         </h2>
+
       </div>
 
       <div class="detail-steps">
@@ -646,6 +750,7 @@
                   data-en="Step 1 | Initial Information">
             مرحله ۱ | دریافت اطلاعات
           </strong>
+
           <p
             data-fa="دریافت مدل PLC، شرح مشکل، وضعیت تجهیزات، اطلاعات نرم‌افزاری و مدارک فنی موجود."
             data-en="Collect PLC model, fault description, equipment status, available software information and technical documentation.">
@@ -659,6 +764,7 @@
                   data-en="Step 2 | Technical Review">
             مرحله ۲ | بررسی فنی
           </strong>
+
           <p
             data-fa="بررسی برنامه، سیگنال‌ها، شبکه و ارتباط مشکل گزارش‌شده با عملکرد فرآیند."
             data-en="Review the PLC program, signals, network and relationship between the reported issue and actual process operation.">
@@ -672,6 +778,7 @@
                   data-en="Step 3 | Define the Scope">
             مرحله ۳ | تعیین محدوده اقدام
           </strong>
+
           <p
             data-fa="ارائه نتیجه بررسی اولیه و مشخص کردن اقدام پیشنهادی، منابع لازم و شرایط اجرای کار."
             data-en="Provide the initial assessment and define proposed actions, required resources and implementation conditions.">
@@ -685,6 +792,7 @@
                   data-en="Step 4 | Implementation and Verification">
             مرحله ۴ | اجرا و تأیید
           </strong>
+
           <p
             data-fa="در صورت توافق، انجام کار با هماهنگی مسئولان کارخانه، رعایت الزامات ایمنی و بررسی نتیجه عملکرد."
             data-en="When agreed, perform the work in coordination with plant personnel, following safety requirements and verifying the outcome.">
@@ -720,6 +828,7 @@
       </div>
 
       <ul class="detail-list">
+
         <li data-fa="مدل و مشخصات CPU و خانواده PLC زیمنس."
             data-en="PLC family and CPU model.">
           مدل و مشخصات CPU و خانواده PLC زیمنس.
@@ -744,6 +853,7 @@
             data-en="Electrical drawings, addressing and network documentation, if available.">
           نقشه‌های برق، آدرس‌دهی و اطلاعات شبکه، در صورت موجود بودن.
         </li>
+
       </ul>
 
       <div class="detail-callout"
@@ -764,6 +874,7 @@
     <div class="container">
 
       <div class="detail-heading">
+
         <p class="eyebrow"
            data-fa="سؤالات متداول"
            data-en="Frequently Asked Questions">
@@ -775,28 +886,34 @@
           data-en="Before Requesting PLC Support">
           پیش از درخواست خدمات PLC
         </h2>
+
       </div>
 
       <div class="detail-faq">
+
         <h3
           data-fa="آیا PLCهای قدیمی زیمنس S5 نیز بررسی می‌شوند؟"
           data-en="Can older Siemens S5 systems also be reviewed?">
           آیا PLCهای قدیمی زیمنس S5 نیز بررسی می‌شوند؟
         </h3>
+
         <p
           data-fa="بله. امکان بررسی سیستم‌های S5 با توجه به وضعیت سخت‌افزار، نسخه برنامه، مدارک موجود و شرایط دسترسی ارزیابی می‌شود."
           data-en="Yes. S5 systems can be assessed according to hardware condition, program version, available documentation and access conditions.">
           بله. امکان بررسی سیستم‌های S5 با توجه به وضعیت سخت‌افزار،
           نسخه برنامه، مدارک موجود و شرایط دسترسی ارزیابی می‌شود.
         </p>
+
       </div>
 
       <div class="detail-faq">
+
         <h3
           data-fa="آیا خدمات فقط به برنامه‌نویسی PLC محدود است؟"
           data-en="Are services limited to PLC programming?">
           آیا خدمات فقط به برنامه‌نویسی PLC محدود است؟
         </h3>
+
         <p
           data-fa="خیر. بررسی سیگنال‌ها، ورودی و خروجی‌ها، شبکه‌های صنعتی، توالی تجهیزات و ارتباط PLC با WinCC نیز در محدوده خدمات قابل بررسی است."
           data-en="No. Signal diagnostics, I/O systems, industrial networks, equipment sequences and PLC-to-WinCC interfaces can also be assessed.">
@@ -804,14 +921,17 @@
           توالی تجهیزات و ارتباط PLC با WinCC نیز در محدوده خدمات
           قابل بررسی است.
         </p>
+
       </div>
 
       <div class="detail-faq">
+
         <h3
           data-fa="آیا امکان پشتیبانی از راه دور وجود دارد؟"
           data-en="Is remote support available?">
           آیا امکان پشتیبانی از راه دور وجود دارد؟
         </h3>
+
         <p
           data-fa="امکان آن به نوع مشکل، مدارک موجود، تجهیزات و روش دسترسی امن و مورد تأیید کارخانه بستگی دارد. همه مشکلات را نمی‌توان از راه دور برطرف کرد."
           data-en="It depends on the issue, available documentation, equipment and a secure access method approved by the plant. Not every fault can be resolved remotely.">
@@ -819,14 +939,17 @@
           و مورد تأیید کارخانه بستگی دارد. همه مشکلات را نمی‌توان
           از راه دور برطرف کرد.
         </p>
+
       </div>
 
       <div class="detail-faq">
+
         <h3
           data-fa="آیا تعمیر سخت‌افزاری ماژول‌های PLC نیز انجام می‌شود؟"
           data-en="Is physical repair of PLC hardware included?">
           آیا تعمیر سخت‌افزاری ماژول‌های PLC نیز انجام می‌شود؟
         </h3>
+
         <p
           data-fa="خدمات این صفحه بر بررسی سیستم کنترل و عیب‌یابی فنی متمرکز است. در صورت مشاهده احتمال خرابی سخت‌افزاری، محدوده تعمیر یا جایگزینی باید جداگانه بررسی و توافق شود."
           data-en="This service focuses on control-system diagnostics. If hardware failure is suspected, repair or replacement requirements must be assessed and agreed separately.">
@@ -834,6 +957,7 @@
           در صورت مشاهده احتمال خرابی سخت‌افزاری، محدوده تعمیر یا جایگزینی
           باید جداگانه بررسی و توافق شود.
         </p>
+
       </div>
 
     </div>
@@ -845,37 +969,49 @@
     <div class="container">
 
       <div class="detail-heading">
+
         <h2 data-fa="خدمات مرتبط VARENDIX"
             data-en="Related VARENDIX Services">
           خدمات مرتبط VARENDIX
         </h2>
+
         <p
           data-fa="برای آشنایی بیشتر با خدمات اتوماسیون صنعتی و فولاد:"
           data-en="Explore other industrial automation and steel services:">
           برای آشنایی بیشتر با خدمات اتوماسیون صنعتی و فولاد:
         </p>
+
       </div>
 
       <div class="related-links">
+
         <a href="index.html"
            data-fa="صفحه اصلی VARENDIX"
-           data-en="VARENDIX Homepage">صفحه اصلی VARENDIX</a>
+           data-en="VARENDIX Homepage">
+          صفحه اصلی VARENDIX
+        </a>
 
         <a href="furnace-automation.html"
            data-fa="اتوماسیون کوره"
-           data-en="Furnace Automation">اتوماسیون کوره</a>
+           data-en="Furnace Automation">
+          اتوماسیون کوره
+        </a>
 
         <a href="index.html#experience"
            data-fa="توانمندی‌های فنی"
-           data-en="Technical Capabilities">توانمندی‌های فنی</a>
+           data-en="Technical Capabilities">
+          توانمندی‌های فنی
+        </a>
+
       </div>
 
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- CONTACT FORM - SAME PAGE -->
 
-  <section class="detail-contact">
+  <section class="detail-contact" id="contact">
+
     <div class="container">
 
       <p class="eyebrow"
@@ -885,9 +1021,9 @@
       </p>
 
       <h2
-        data-fa="برای بررسی مشکل PLC یا نیاز فنی کارخانه خود پیام بفرستید."
-        data-en="Contact VARENDIX About Your PLC or Industrial Automation Needs.">
-        برای بررسی مشکل PLC یا نیاز فنی کارخانه خود پیام بفرستید.
+        data-fa="برای بررسی مشکل PLC یا نیاز فنی کارخانه پیام بفرستید."
+        data-en="Tell Us About Your PLC or Industrial Automation Needs.">
+        برای بررسی مشکل PLC یا نیاز فنی کارخانه پیام بفرستید.
       </h2>
 
       <p
@@ -897,21 +1033,94 @@
         تا امکان همکاری و محدوده بررسی فنی مشخص شود.
       </p>
 
-      <a class="detail-btn primary" href="index.html#contact"
-         data-fa="ارسال درخواست فنی"
-         data-en="Send Technical Inquiry">
-        ارسال درخواست فنی
-      </a>
+      <form id="contactForm">
+
+        <label for="company"
+               data-fa="نام شرکت"
+               data-en="Company Name">
+          نام شرکت
+        </label>
+
+        <input
+          id="company"
+          name="company"
+          type="text"
+          autocomplete="organization"
+          placeholder="نام شرکت"
+        >
+
+        <label for="reply"
+               data-fa="ایمیل یا شماره تماس"
+               data-en="Your Email or Phone">
+          ایمیل یا شماره تماس
+        </label>
+
+        <input
+          id="reply"
+          name="reply"
+          type="text"
+          required
+          autocomplete="email"
+          placeholder="ایمیل یا شماره تماس"
+        >
+
+        <label for="message"
+               data-fa="شرح مشکل یا درخواست فنی"
+               data-en="Describe Your Technical Request">
+          شرح مشکل یا درخواست فنی
+        </label>
+
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          required
+          placeholder="مدل PLC و شرح مشکل را بنویسید"
+        ></textarea>
+
+        <button
+          class="detail-btn primary"
+          type="submit"
+          data-fa="ارسال درخواست فنی"
+          data-en="Send Technical Inquiry">
+          ارسال درخواست فنی
+        </button>
+
+        <small
+          id="formStatus"
+          class="form-status"
+          role="status"
+          aria-live="polite"
+          hidden>
+        </small>
+
+        <small
+          class="form-note"
+          data-fa="پیام شما مستقیماً از همین صفحه ارسال می‌شود. نیازی به باز کردن Outlook یا برنامه ایمیل نیست."
+          data-en="Your message is sent directly from this page. No Outlook or email application is needed.">
+          پیام شما مستقیماً از همین صفحه ارسال می‌شود.
+          نیازی به باز کردن Outlook یا برنامه ایمیل نیست.
+        </small>
+
+      </form>
 
     </div>
+
   </section>
 
 </main>
 
 <footer>
   <div class="container footer-inner">
-    <span>VARENDIX | Industrial Automation & Steel Services</span>
+
+    <span
+      data-fa="VARENDIX | خدمات اتوماسیون صنعتی و فولاد"
+      data-en="VARENDIX | Industrial Automation & Steel Services">
+      VARENDIX | خدمات اتوماسیون صنعتی و فولاد
+    </span>
+
     <span>© <span id="year"></span></span>
+
   </div>
 </footer>
 
