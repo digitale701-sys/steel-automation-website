@@ -134,7 +134,7 @@
 
     if (!form) return;
 
-    const button = form.querySelector('[type="submit"]);
+    const button = form.querySelector('[type="submit"]');
 
     if (!button) return;
 
