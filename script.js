@@ -20,7 +20,9 @@
 
   function setLanguage() {
     document.querySelectorAll('[data-fa][data-en]').forEach((element) => {
-      element.textContent = isEnglish ? element.dataset.en : element.dataset.fa;
+      element.textContent = isEnglish
+        ? element.dataset.en
+        : element.dataset.fa;
     });
 
     document.documentElement.lang = isEnglish ? 'en' : 'fa';
@@ -42,7 +44,9 @@
       const submitButton = form.querySelector('button[type="submit"]');
 
       if (companyInput) {
-        companyInput.placeholder = isEnglish ? 'Company name' : 'نام شرکت';
+        companyInput.placeholder = isEnglish
+          ? 'Company name'
+          : 'نام شرکت';
       }
 
       if (replyInput) {
@@ -69,7 +73,7 @@
     }
   }
 
-  function showStatus(type, extraMessage = '') {
+  function showStatus(type) {
     if (!statusElement) return;
 
     const messages = {
@@ -82,40 +86,24 @@
         : 'پیام شما با موفقیت ارسال شد. از تماس شما با VARENDIX سپاسگزاریم.',
 
       error: isEnglish
-        ? 'The message was not accepted by the email service. Your text is still here. Please try again.'
-        : 'سرویس ارسال، پیام را نپذیرفت. متن شما پاک نشده است؛ لطفاً خطا را بررسی و دوباره تلاش کنید.',
+        ? 'The message was not accepted. Your text is still here. Please try again.'
+        : 'ارسال پیام انجام نشد. متن شما حفظ شده است؛ لطفاً دوباره تلاش کنید.',
 
       timeout: isEnglish
-        ? 'The server did not respond in time. Your text has been kept. Check your inbox before retrying to avoid sending a duplicate.'
-        : 'سرور به‌موقع پاسخ نداد و متن شما حفظ شده است. پیش از تلاش دوباره، ایمیل را بررسی کنید تا پیام تکراری ارسال نشود.'
+        ? 'The server did not respond in time. Your text has been kept.'
+        : 'سرور به‌موقع پاسخ نداد. متن شما حفظ شده است.'
     };
 
     const colors = {
-      sending: {
-        text: '#155e75',
-        background: '#ecfeff',
-        border: '#a5f3fc'
-      },
-      success: {
-        text: '#166534',
-        background: '#f0fdf4',
-        border: '#bbf7d0'
-      },
-      error: {
-        text: '#991b1b',
-        background: '#fef2f2',
-        border: '#fecaca'
-      },
-      timeout: {
-        text: '#92400e',
-        background: '#fffbeb',
-        border: '#fde68a'
-      }
+      sending: ['#155e75', '#ecfeff', '#a5f3fc'],
+      success: ['#166534', '#f0fdf4', '#bbf7d0'],
+      error: ['#991b1b', '#fef2f2', '#fecaca'],
+      timeout: ['#92400e', '#fffbeb', '#fde68a']
     };
 
     currentStatus = type;
     statusElement.dataset.type = type;
-    statusElement.textContent = extraMessage || messages[type] || messages.error;
+    statusElement.textContent = messages[type] || messages.error;
     statusElement.hidden = false;
 
     statusElement.setAttribute(
@@ -129,10 +117,10 @@
       display: 'block',
       marginTop: '14px',
       padding: '12px 14px',
-      border: `1px solid ${color.border}`,
+      border: `1px solid ${color[2]}`,
       borderRadius: '10px',
-      color: color.text,
-      background: color.background,
+      color: color[0],
+      background: color[1],
       lineHeight: '1.8',
       fontSize: '0.92rem'
     });
@@ -197,19 +185,21 @@
         companyInput ? companyInput.value.trim() : ''
       );
 
-      formData.set('contact_details', replyInput.value.trim());
       formData.set('message', messageInput.value.trim());
 
-      // Use email as Reply-To only when the visitor
-      // actually enters an email address.
+      // Remove the original Reply field to prevent duplicate contact details.
+      formData.delete('reply');
 
+      // Display the contact information exactly once.
       const contactValue = replyInput.value.trim();
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (emailPattern.test(contactValue)) {
         formData.set('email', contactValue);
+        formData.delete('phone');
       } else {
         formData.delete('email');
+        formData.set('phone', contactValue);
       }
 
       const controller = new AbortController();
@@ -237,40 +227,24 @@
         try {
           result = await response.json();
         } catch (_parseError) {
-          throw new Error(
-            `The email service returned an unreadable response (HTTP ${response.status}).`
-          );
+          throw new Error('Invalid server response');
         }
 
         if (!response.ok || result.success !== true) {
-          const serviceMessage =
-            result.message ||
-            (result.body && result.body.message) ||
-            `HTTP ${response.status}`;
-
-          throw new Error(serviceMessage);
+          throw new Error(result.message || `HTTP ${response.status}`);
         }
 
-        // Clear form only after confirmed service success.
+        // Clear only after confirmed success.
         form.reset();
         showStatus('success');
 
       } catch (error) {
-        console.error('VARENDIX Web3Forms submission error:', error);
+        console.error('VARENDIX Web3Forms error:', error);
 
         if (error.name === 'AbortError') {
           showStatus('timeout');
         } else {
-          const detail = error && error.message
-            ? error.message
-            : 'Unknown error';
-
-          showStatus(
-            'error',
-            isEnglish
-              ? `The message could not be sent. Your text is still here. Service detail: ${detail}`
-              : `ارسال پیام انجام نشد و متن شما حفظ شده است. جزئیات خطا: ${detail}`
-          );
+          showStatus('error');
         }
 
       } finally {
