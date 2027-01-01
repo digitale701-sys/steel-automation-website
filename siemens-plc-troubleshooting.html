@@ -723,6 +723,105 @@
     </div>
   </section>
 
+  <!-- PRACTICAL DIAGNOSTIC METHOD -->
+
+  <section class="detail-section soft" id="diagnostic-method">
+    <div class="container">
+
+      <div class="detail-heading">
+        <p class="eyebrow"
+           data-fa="روش عیب‌یابی در محیط واقعی کارخانه"
+           data-en="Practical Plant Troubleshooting Method">
+          روش عیب‌یابی در محیط واقعی کارخانه
+        </p>
+
+        <h2
+          data-fa="چطور منشأ خطای PLC را از سیگنال میدانی تا منطق برنامه پیدا کنیم؟"
+          data-en="How to Trace a PLC Fault from the Field Signal to the Control Logic?">
+          چطور منشأ خطای PLC را از سیگنال میدانی تا منطق برنامه پیدا کنیم؟
+        </h2>
+
+        <p
+          data-fa="در عیب‌یابی خطوط فولاد، تعویض قطعه یا تغییر برنامه نباید اولین حدس باشد. ابتدا باید زنجیره اندازه‌گیری، ورودی و خروجی، منطق PLC، ارتباطات و وضعیت واقعی تجهیز با هم مقایسه شوند."
+          data-en="In steel production troubleshooting, replacing a component or changing logic should not be the first assumption. The measurement chain, I/O, PLC logic, communications and actual equipment state should be checked together.">
+          در عیب‌یابی خطوط فولاد، تعویض قطعه یا تغییر برنامه نباید اولین حدس باشد.
+          ابتدا باید زنجیره اندازه‌گیری، ورودی و خروجی، منطق PLC، ارتباطات و وضعیت واقعی
+          تجهیز با هم مقایسه شوند.
+        </p>
+      </div>
+
+      <div class="detail-grid">
+
+        <article class="detail-card">
+          <h3 data-fa="۱. سنسور و ورودی دیجیتال"
+              data-en="1. Sensors and Digital Inputs">
+            ۱. سنسور و ورودی دیجیتال
+          </h3>
+          <p
+            data-fa="ابتدا وضعیت واقعی سنسور یا کلید در میدان با چراغ ورودی ماژول و وضعیت ورودی در PLC مقایسه می‌شود. سپس تغذیه، سیم‌کشی، ترمینال‌ها، آدرس ورودی و شرایط اینترلاک بررسی می‌شوند تا محل اختلاف مشخص شود."
+            data-en="Compare the actual field sensor or switch state with the I/O module indicator and the PLC input status. Then check the supply, wiring, terminals, input address and relevant interlocks to locate the point of mismatch.">
+            ابتدا وضعیت واقعی سنسور یا کلید در میدان با چراغ ورودی ماژول و وضعیت ورودی
+            در PLC مقایسه می‌شود. سپس تغذیه، سیم‌کشی، ترمینال‌ها، آدرس ورودی و شرایط
+            اینترلاک بررسی می‌شوند تا محل اختلاف مشخص شود.
+          </p>
+        </article>
+
+        <article class="detail-card">
+          <h3 data-fa="۲. ترموکوپل و سیگنال آنالوگ"
+              data-en="2. Thermocouples and Analog Signals">
+            ۲. ترموکوپل و سیگنال آنالوگ
+          </h3>
+          <p
+            data-fa="وقتی دمای نمایش‌داده‌شده با وضعیت فرآیند هم‌خوان نیست، نوع سنسور، مسیر سیم‌کشی، ترمینال‌ها، کانال ماژول آنالوگ، محدوده اندازه‌گیری، مقدار خام و مقیاس‌بندی برنامه بررسی می‌شوند. مقدار PLC و تگ متناظر در WinCC نیز باید با هم تطبیق داده شوند."
+            data-en="When a displayed temperature does not match the process, check the sensor type, wiring path, terminals, analog input channel, measurement range, raw value and PLC scaling. The PLC value should also be compared with its corresponding WinCC tag.">
+            وقتی دمای نمایش‌داده‌شده با وضعیت فرآیند هم‌خوان نیست، نوع سنسور، مسیر
+            سیم‌کشی، ترمینال‌ها، کانال ماژول آنالوگ، محدوده اندازه‌گیری، مقدار خام و
+            مقیاس‌بندی برنامه بررسی می‌شوند. مقدار PLC و تگ متناظر در WinCC نیز باید
+            با هم تطبیق داده شوند.
+          </p>
+        </article>
+
+        <article class="detail-card">
+          <h3 data-fa="۳. خروجی، فرمان و اینترلاک"
+              data-en="3. Outputs, Commands and Interlocks">
+            ۳. خروجی، فرمان و اینترلاک
+          </h3>
+          <p
+            data-fa="اگر فرمان در برنامه صادر شده ولی تجهیز عمل نمی‌کند، وضعیت بیت خروجی، چراغ ماژول، تغذیه، فیوز، رله واسط، سیم‌کشی و فیدبک تجهیز به‌ترتیب بررسی می‌شوند. هم‌زمان باید مشخص شود کدام شرط مجازکننده یا اینترلاک مانع حرکت شده است."
+            data-en="If the program issues a command but the equipment does not respond, inspect the output bit, module indicator, supply, fuse, interposing relay, wiring and equipment feedback in sequence. Identify any permissive condition or interlock preventing operation.">
+            اگر فرمان در برنامه صادر شده ولی تجهیز عمل نمی‌کند، وضعیت بیت خروجی، چراغ
+            ماژول، تغذیه، فیوز، رله واسط، سیم‌کشی و فیدبک تجهیز به‌ترتیب بررسی می‌شوند.
+            هم‌زمان باید مشخص شود کدام شرط مجازکننده یا اینترلاک مانع حرکت شده است.
+          </p>
+        </article>
+
+        <article class="detail-card">
+          <h3 data-fa="۴. PROFIBUS، PLC و WinCC"
+              data-en="4. PROFIBUS, PLC and WinCC">
+            ۴. PROFIBUS، PLC و WinCC
+          </h3>
+          <p
+            data-fa="در خطاهای ارتباطی، وضعیت ایستگاه‌ها، آدرس‌ها، کانکتورها، ترمینیشن و تشخیص خطای شبکه بررسی می‌شود. برای خطاهای مانیتورینگ نیز آدرس DB، نوع داده، کیفیت ارتباط، مقدار PLC، تگ و تنظیم آلارم در WinCC با یکدیگر تطبیق داده می‌شوند."
+            data-en="For communication faults, check station diagnostics, addresses, connectors, termination and network error information. For HMI discrepancies, compare DB addresses, data types, communication quality, PLC values, WinCC tags and alarm configuration.">
+            در خطاهای ارتباطی، وضعیت ایستگاه‌ها، آدرس‌ها، کانکتورها، ترمینیشن و تشخیص
+            خطای شبکه بررسی می‌شود. برای خطاهای مانیتورینگ نیز آدرس DB، نوع داده، کیفیت
+            ارتباط، مقدار PLC، تگ و تنظیم آلارم در WinCC با یکدیگر تطبیق داده می‌شوند.
+          </p>
+        </article>
+
+      </div>
+
+      <div class="detail-callout"
+           data-fa="در خطوط نورد و کوره، عبور از اینترلاک‌ها، Force کردن ورودی یا خروجی و تغییر برنامه در زمان تولید می‌تواند خطرناک باشد. هر تست یا تغییر باید با مجوز مسئول کارخانه، نسخه پشتیبان، روش ایمن و هماهنگی اپراتور انجام شود."
+           data-en="In rolling mills and furnaces, bypassing interlocks, forcing I/O or changing logic during production can be hazardous. Any test or change must follow plant authorization, backup, an approved safe method and operator coordination.">
+        در خطوط نورد و کوره، عبور از اینترلاک‌ها، Force کردن ورودی یا خروجی و تغییر
+        برنامه در زمان تولید می‌تواند خطرناک باشد. هر تست یا تغییر باید با مجوز مسئول
+        کارخانه، نسخه پشتیبان، روش ایمن و هماهنگی اپراتور انجام شود.
+      </div>
+
+    </div>
+  </section>
+
   <!-- WORK PROCESS -->
 
   <section class="detail-section soft">
